@@ -21,9 +21,12 @@ Status values: `not started` → `ticket drafted` → `in progress` → `contrac
 
 ## PR session start prompt
 
-Fill this in and give it to the user. The user pastes it into a **new** session (not a fork). The user starts that session in a worktree already, so the prompt must not tell the agent to create a worktree, a directory, or a clone.
+Fill this in. Then deliver it in one of two ways:
 
-Before the user pastes the prompt, tell them to name the session with `/rename <ticket>-pr<n>` (for example `/rename al-271149-pr1`), so the name stays the same after restarts.
+- **Orca path (detection passes, see `orca-launch.md`):** write the prompt to the temp file `/tmp/<session-name>-start-prompt.txt` (outside any repo) and send it with the Orca launch procedure. Do not give it to the user, and do not ask the user to `/rename`; the procedure renames the session.
+- **Manual path (detection fails):** give the prompt to the user. The user pastes it into a **new** session (not a fork). Before the user pastes it, tell them to name the session with `/rename <ticket>-pr<n>` (for example `/rename al-271149-pr1`), so the name stays the same after restarts.
+
+On both paths, the session already runs in a worktree, so the prompt must not tell the agent to create a worktree, a directory, or a clone.
 
 ```
 Use the `pr-agent` skill.

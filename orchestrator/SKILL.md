@@ -53,7 +53,9 @@ Do this when the user asks for the next ticket or PR session, or when a merge un
    - Fix any drift in the doc first (rule 2 applies).
 3. **Limit parallel work.** Allow at most one active PR for each independent track in the dependency chart. More sessions at once give more change requests, and more of them conflict.
 4. **Write the ticket draft** from the PR section. Include the goal, the scope, the contracts that it provides to later PRs and uses from earlier PRs, the edge cases, the tests, and the done criteria. Show it to the user. Create it in the ticket system only after the user approves.
-5. **Launch the PR session.** If detection passes (see `references/orca-launch.md`), use the Orca launch procedure. Otherwise, write the start prompt with the template in `references/templates.md` and give it to the user. Tell the user to open a new session (not a fork) in a worktree, run `/rename <session-name>` (for example `/rename al-271149-pr1`, ticket + PR ID), and paste the prompt. The prompt must not tell the agent to create a worktree or a directory. Record the session name in the status table.
+5. **Launch the PR session.** The session name is `<ticket>-pr<n>` (for example `al-271149-pr1`); use it as the Orca workspace name too. Under Orca, also set the PR worktree's **display name** to `<orchestrator display name> PR <id>` (for example `UI Auth PR 2c`); see `references/orca-launch.md`. Write the start prompt with the template in `references/templates.md`.
+   - **If detection passes** (see `references/orca-launch.md`), use the Orca launch procedure. Put the prompt in `/tmp/<session-name>-start-prompt.txt` (outside any repo). Do not ask the user to paste or rename.
+   - **Otherwise**, give the prompt to the user. Tell the user to open a new session (not a fork) in a worktree, run `/rename <session-name>`, and paste the prompt. The prompt must not tell the agent to create a worktree or a directory. Record the session name in the status table.
 6. Set the status to `in progress` when the PR agent sends its first `ACK`.
 
 ## Processing messages

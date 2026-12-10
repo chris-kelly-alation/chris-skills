@@ -47,6 +47,15 @@ Record from the JSON result:
 - `.result.launch.outcome.handle` — terminal handle
 - `.result.launch.operationId` — for retry if needed
 
+### 2a. Set the display name
+
+Read the orchestrator's own display name, then set the PR worktree's display name to `<orchestrator display name> PR <id>` (for example `UI Auth PR 2c`):
+
+```bash
+orca worktree show --worktree current --json   # .result.worktree.displayName
+orca worktree set --worktree path:<path> --display-name "<orchestrator display name> PR <id>" --json
+```
+
 ### 3. Verify the worktree
 
 ```bash
